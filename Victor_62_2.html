@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Inventário e Documentação de TI</title>
+</head>
+<body id="topo">
+
+    <header>
+        <h1>Portal de Inventário e Documentação de TI</h1>
+        <p>Sistema interno e configurações de rede.</p>
+    </header>
+
+    <nav>
+        <h2>Menu de Navegação</h2>
+        <ul>
+            <li><a href="#cadastro-ativos">1 Formulário de Ativos</a></li>
+            <li><a href="#tabela-rede">2 Tabela de Endereçamento IP</a></li>
+            <li><a href="#documentacao-codigo">3 Documentação e Logs</a></li>
+            <li><a href="#monitoramento-faq">4 Monitoramento e FAQ</a></li>
+            <li><a href="#topologia">5 Topologia da Rede</a></li>
+        </ul>
+        
+        <h2>Links Oficiais de Consulta</h2>
+        <ul>
+            <li><a href="https://developer.mozilla.org/pt-BR/" target="_blank">Documentação MDN Web Docs</a></li>
+            <li><a href="https://validator.w3.org/" target="_blank">Validador Oficial W3C</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <aside>
+            <h2>Status Rápido do Sistema</h2>
+            <p>Todos os servidores estão operacionais no momento.</p>
+            <p>Aviso: Manutenção programada da rede para sexta-feira às 14 horas.</p>
+        </aside>
+
+        <section id="cadastro-ativos">
+            <h2>Cadastro de Novos Ativos</h2>
+            <article>
+                <h3>Formulário de Entrada de Dados</h3>
+                <p>Preencha os dados abaixo para registrar um novo computador ou servidor.</p>
+                
+                <form action="#" method="POST">
+                    <fieldset>
+                        <legend>Dados Técnicos do Equipamento</legend>
+
+                        <label for="nome_host">Nome do Host:</label>
+                        <input type="text" id="nome_host" name="nome_host" required><br><br>
+
+                        <label for="endereco_ip">Endereço IP:</label>
+                        <input type="text" id="endereco_ip" name="endereco_ip" pattern="^([0-9]{1,3}\.){3}[0-9]{1,3}$" title="O IP deve estar no formato X.X.X.X, exemplo: 192.168.0.1" required><br><br>
+
+                        <label for="memoria_ram">Memória RAM (GB):</label>
+                        <input type="number" id="memoria_ram" name="memoria_ram" min="1" max="128" required><br><br>
+
+                        <label for="sistema_op">Sistema Operacional:</label>
+                        <select id="sistema_op" name="sistema_op">
+                            <optgroup label="Grupo Windows">
+                                <option value="win10">Windows 10 Pro</option>
+                                <option value="win11">Windows 11</option>
+                                <option value="winsrv">Windows Server 2022</option>
+                            </optgroup>
+                            <optgroup label="Grupo Linux">
+                                <option value="ubuntu">Ubuntu Server 22.04</option>
+                                <option value="debian">Debian 12</option>
+                                <option value="centos">CentOS Stream</option>
+                            </optgroup>
+                        </select><br><br>
+
+                        <label for="fabricante">Marca do Fabricante:</label>
+                        <input list="lista_fabricantes" id="fabricante" name="fabricante" placeholder="Digite ou selecione">
+                        <datalist id="lista_fabricantes">
+                            <option value="Dell"></option>
+                            <option value="HP"></option>
+                            <option value="Cisco"></option>
+                            <option value="Lenovo"></option>
+                            <option value="Asus"></option>
+                        </datalist><br><br>
+
+                        <button type="submit">Cadastrar Ativo</button>
+                        <button type="reset">Limpar Dados</button>
+                    </fieldset>
+                </form>
+            </article>
+        </section>
+
+        <section id="tabela-rede">
+            <h2>Tabela de Planejamento de Rede IP</h2>
+            <article>
+                <h3>Distribuição de VLANs e IPs</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Setor / Departamento</th>
+                            <th>VLAN</th>
+                            <th>Faixa de IP Alocada</th>
+                            <th>Máscara de Sub-rede</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">Prédio Administrativo</td>
+                            <td>10</td>
+                            <td>192.168.10.1 - 192.168.10.254</td>
+                            <td>255.255.255.0</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>192.168.11.1 - 192.168.11.254</td>
+                            <td>255.255.255.0</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Servidores Locais (VLAN Unificada)</td>
+                            <td>10.0.0.1 - 10.0.0.254</td>
+                            <td>255.255.255.0</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Total de hosts suportados: 762 máquinas. Planejamento atualizado.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </article>
+        </section>
+
+        <section id="documentacao-codigo">
+            <h2>Documentação de Código e Logs</h2>
+            <article>
+                <p>Nesta seção, documentamos scripts essenciais para nossos serviços de <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> e <abbr title="Domain Name System">DNS</abbr>.</p>
+
+                <h3>Exemplo de Script em C para checar rede:</h3>
+                <pre><code>
+#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Verificando a interface eth0...\n");
+    printf("Rede conectada com sucesso.\n");
+    return 0;
+}
+                </code></pre>
+
+                <h3>Análise de Logs do Sistema</h3>
+                <p>O último erro registrado no servidor web foi:</p>
+                <samp>Fatal Error: Não foi possível conectar ao banco de dados na porta 3306.</samp>
+                
+                <p>Caso o sistema congele, a equipe de suporte recomenda pressionar as teclas <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Del</kbd> para abrir o gerenciador de tarefas.</p>
+            </article>
+        </section>
+
+        <section id="monitoramento-faq">
+            <h2>Interatividade Nativa e Monitoramento</h2>
+            <article>
+                <h3>Monitoramento de Hardware</h3>
+                <p>Uso de CPU do Servidor Principal: <meter value="0.85" min="0" max="1" low="0.4" high="0.8" optimum="0.3">85%</meter></p>
+                <p>Andamento do Backup de Dados: <progress value="60" max="100">60%</progress></p>
+                
+                <h3>Avisos de Segurança Críticos</h3>
+                <p><mark>Atenção!</mark> O dispositivo com o IP <mark>192.168.10.55</mark> está apresentando tráfego muito alto de dados e pode estar com vírus.</p>
+
+                <h3>Base de Conhecimento (FAQ)</h3>
+                <details>
+                    <summary>A impressora não está imprimindo. O que fazer?</summary>
+                    <p>Verifique se o cabo USB está conectado corretamente e confira se a máquina possui papel e toner suficientes. Reinicie o serviço de spooler de impressão.</p>
+                </details>
+                <details>
+                    <summary>Como solicitar um novo mouse ou teclado?</summary>
+                    <p>Você deve preencher a ficha de requisição no sistema interno e aguardar a aprovação do gerente do seu setor.</p>
+                </details>
+            </article>
+        </section>
+
+        <section id="topologia">
+            <h2>Multimídia: Arquitetura da Rede</h2>
+            <article>
+                <h3>Diagrama Visual</h3>
+                <p>Abaixo temos uma representação simples da topologia do nosso setor.</p>
+                <figure>
+                    <img src="Img/star_f1%20(1).jpeg" alt="Diagrama de topologia de rede em estrela, mostrando computadores ligados a um switch central" width="500" height="300">
+                    <figcaption>Figura 1: Topologia em Estrela do Prédio Administrativo.</figcaption>
+                </figure>
+            </article>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>Desenvolvido por Victor, Disciplina: Informática</p>
+        <p>Data de atualização: <time datetime="2026-04-14">14 de Abril de 2026</time></p>
+        <p><a href="#topo">Retornar ao topo da página</a></p>
+    </footer>
+
+</body>
+</html>
